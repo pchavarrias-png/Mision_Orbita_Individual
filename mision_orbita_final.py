@@ -45,8 +45,4 @@ def verificar_combustible(combustible_disponible, combustible_total):
         print("Advertencia: el margen adicional de combustible es bajo.")
 
     return combustible_suficiente, combustible_adicional
-# PRUEBAS TEMPORALES DE LA RUTINA 2
 
-print(verificar_combustible(100, 58))
-print(verificar_combustible(60, 58))
-print(verificar_combustible(50, 58))
