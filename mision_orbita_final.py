@@ -12,6 +12,7 @@ ENERGIA_POR_DIA = 5
 RESERVA_ENERGIA = 10
 RESERVA_PROVISIONES = 3
 
+LIMITE_MARGEN_BAJO = 10
 
 # RUTINA 1: CALCULAR RECURSOS REQUERIDOS
 
@@ -30,6 +31,22 @@ def calcular_recursos_requeridos(dias_viaje, tripulacion):
     provisiones_requeridas = dias_viaje * tripulacion + RESERVA_PROVISIONES
 
     return combustible_total, oxigeno_requerido, energia_requerida, provisiones_requeridas
-# PRUEBA TEMPORAL DE LA RUTINA 1
 
-print(calcular_recursos_requeridos(5, 4))
+
+# RUTINA 2: VERIFICAR EL COMBUSTIBLE
+
+def verificar_combustible(combustible_disponible, combustible_total):
+
+    combustible_adicional = combustible_disponible - combustible_total
+
+    combustible_suficiente = combustible_disponible >= combustible_total
+
+    if combustible_adicional < LIMITE_MARGEN_BAJO:
+        print("Advertencia: el margen adicional de combustible es bajo.")
+
+    return combustible_suficiente, combustible_adicional
+# PRUEBAS TEMPORALES DE LA RUTINA 2
+
+print(verificar_combustible(100, 58))
+print(verificar_combustible(60, 58))
+print(verificar_combustible(50, 58))
