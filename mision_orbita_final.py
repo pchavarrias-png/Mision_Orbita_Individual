@@ -294,6 +294,23 @@ def explorar_destino(energia_disponible, provisiones_disponibles):
 
     return actividades_realizadas, muestras_recolectadas, puntos_cientificos, energia_disponible, provisiones_disponibles
 
-# PRUEBA TEMPORAL DE LA RUTINA 7
+# ==========================================
+# CASOS DE PRUEBA - RUTINA 7
+# ==========================================
 
-print(explorar_destino(30, 1))
+# Prueba 1: Exploracion exitosa
+# Seleccionar opciones 1, 2, 3 y 4
+# print(explorar_destino(30, 10))
+
+# Prueba 2: Opcion invalida
+# Seleccionar opciones 9 y 4
+# print(explorar_destino(30, 10))
+
+# Prueba 3: Energia insuficiente
+# Seleccionar opcion 1
+# print(explorar_destino(5, 10))
+
+# Prueba 4: Provisiones insuficientes
+# Seleccionar opcion 2
+# print(explorar_destino(30, 1))
+
