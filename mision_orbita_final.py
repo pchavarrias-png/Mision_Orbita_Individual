@@ -137,4 +137,83 @@ def planificar_mision(opcion_destino, tripulacion,
 
     return destino, dias_viaje, lanzamiento_autorizado
 
+# RUTINA 6: SIMULAR VIAJE ESPACIAL
 
+def simular_viaje(dias_viaje, tripulantes,
+                  combustible, oxigeno,
+                  energia, provisiones):
+
+    # Calcular consumos diarios
+    consumo_combustible = COMBUSTIBLE_POR_DIA
+    consumo_oxigeno = tripulantes * OXIGENO_POR_TRIPULANTE
+    consumo_energia = ENERGIA_POR_DIA
+    consumo_provisiones = tripulantes
+
+    # Variables de control
+    dias_transcurridos = 0
+    viaje_puede_continuar = True
+
+    print("--- INICIO DEL VIAJE ESPACIAL ---")
+
+    while dias_transcurridos < dias_viaje and viaje_puede_continuar:
+
+        if (combustible >= consumo_combustible and
+                oxigeno >= consumo_oxigeno and
+                energia >= consumo_energia and
+                provisiones >= consumo_provisiones):
+
+            # Descontar recursos del dia
+            combustible -= consumo_combustible
+            oxigeno -= consumo_oxigeno
+            energia -= consumo_energia
+            provisiones -= consumo_provisiones
+
+            # Registrar dia completado
+            dias_transcurridos += 1
+
+            print("Dia completado:", dias_transcurridos)
+            print("Combustible restante:", combustible)
+            print("Oxigeno restante:", oxigeno)
+            print("Energia restante:", energia)
+            print("Provisiones restantes:", provisiones)
+
+        else:
+            viaje_puede_continuar = False
+
+    # Resultado final
+    viaje_completado = dias_transcurridos == dias_viaje
+
+    if viaje_completado:
+        print("La nave llego al destino en", dias_transcurridos, "dias.")
+        print("Recursos finales:")
+        print("Combustible:", combustible)
+        print("Oxigeno:", oxigeno)
+        print("Energia:", energia)
+        print("Provisiones:", provisiones)
+
+    else:
+        print("Viaje interrumpido en el dia", dias_transcurridos + 1)
+        print("Dias completados:", dias_transcurridos)
+        print("Recursos insuficientes:")
+
+        if combustible < consumo_combustible:
+            print("- Combustible insuficiente.")
+
+        if oxigeno < consumo_oxigeno:
+            print("- Oxigeno insuficiente.")
+
+        if energia < consumo_energia:
+            print("- Energia insuficiente.")
+
+        if provisiones < consumo_provisiones:
+            print("- Provisiones insuficientes.")
+
+    return viaje_completado, dias_transcurridos, combustible, oxigeno, energia, provisiones
+
+# PRUEBAS TEMPORALES DE LA RUTINA 6
+
+print(simular_viaje(2, 3, 20, 12, 10, 6))
+
+print(simular_viaje(2, 3, 16, 12, 10, 6))
+
+print(simular_viaje(5, 3, 100, 18, 50, 30))
