@@ -694,7 +694,7 @@ print(calcular_supervivencia(2, 12, 15, 6))
 
 def consultar_destinos():
 
-    print("--- DESTINOS DISPONIBLES ---")
+    #print("--- DESTINOS DISPONIBLES ---")
 
     contador = 0
 
@@ -755,5 +755,61 @@ print(buscar_destino("Europa"))
 
 # Prueba 4: Destino inexistente
 print(buscar_destino("Jupiter"))
+
+# RUTINA 15: MOSTRAR ESTADO DE LA MISION
+
+def mostrar_estado_mision(mision):
+
+    if len(mision) == 0:
+
+        print("Todavia no se ha preparado una mision")
+
+    else:
+
+        print("--- ESTADO ACTUAL DE LA MISION ---")
+
+        print("Nombre:", mision["nombre"])
+        print("Destino:", mision["destino"])
+        print("Tripulantes:", mision["tripulantes"])
+        print("Estado:", mision["estado"])
+
+        print("--- RECURSOS DISPONIBLES ---")
+
+        print("Combustible:", mision["combustible"])
+        print("Oxigeno:", mision["oxigeno"])
+        print("Energia:", mision["energia"])
+        print("Provisiones:", mision["provisiones"])
+
+        print("--- PROGRESO DE LA MISION ---")
+
+        print("Dias transcurridos:", mision["dias_transcurridos"])
+        print("Actividades realizadas:", mision["actividades"])
+        print("Muestras recolectadas:", mision["muestras"])
+        print("Puntos cientificos:", mision["puntos_cientificos"])
+
+        # CASOS DE PRUEBA - RUTINA 15
+
+# Prueba 1: Mision no preparada
+
+mostrar_estado_mision({})
+
+# Prueba 2: Mision preparada
+
+mision_prueba = {
+    "nombre": "Mision Orbita",
+    "destino": "Marte",
+    "tripulantes": 3,
+    "estado": "Preparada",
+    "combustible": 100,
+    "oxigeno": 40,
+    "energia": 40,
+    "provisiones": 20,
+    "dias_transcurridos": 0,
+    "actividades": 0,
+    "muestras": 0,
+    "puntos_cientificos": 0
+}
+
+mostrar_estado_mision(mision_prueba)
 
 
