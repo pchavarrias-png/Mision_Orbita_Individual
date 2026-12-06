@@ -944,5 +944,56 @@ mostrar_resultados_cientificos([])
 # Prueba 4: Lista vacia
 # mostrar_resultados_cientificos([])
 
+# RUTINA 18: MOSTRAR BITACORA
+
+def mostrar_bitacora(bitacora):
+
+    if len(bitacora) == 0:
+
+        print("No hay acontecimientos registrados")
+
+    else:
+
+        print("--- BITACORA DE LA MISION ---")
+
+        contador = 0
+
+        while contador < len(bitacora):
+
+            print(contador + 1, "-", bitacora[contador])
+
+            contador += 1
+
+# CASOS DE PRUEBA - RUTINA 18
+
+# Prueba 1: Bitacora con varios acontecimientos
+mostrar_bitacora([
+    "Mision preparada",
+    "Lanzamiento autorizado",
+    "Llegada al destino"
+])
+
+# Prueba 2: Un solo acontecimiento
+mostrar_bitacora(["Mision preparada"])
+
+# Prueba 3: Bitacora vacia
+mostrar_bitacora([])
+
+# CASOS DE PRUEBA - RUTINA 18
+
+# Prueba 1: Bitacora con varios acontecimientos
+# mostrar_bitacora([
+#     "Mision preparada",
+#     "Lanzamiento autorizado",
+#     "Llegada al destino"
+# ])
+
+# Prueba 2: Un solo acontecimiento
+# mostrar_bitacora(["Mision preparada"])
+
+# Prueba 3: Bitacora vacia
+# mostrar_bitacora([])
+
+
 
 
