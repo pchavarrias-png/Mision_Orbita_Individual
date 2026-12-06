@@ -37,7 +37,7 @@ DATOS_DESTINOS = {
     }
 }
 
-# RUTINA: CALCULAR COMBUSTIBLE
+# RUTINA 10: CALCULAR COMBUSTIBLE
 
 def calcular_combustible(dias_ida, dias_regreso):
     combustible_ida = dias_ida * COMBUSTIBLE_POR_DIA
@@ -231,7 +231,7 @@ def seleccionar_destino(opcion_destino):
 # Resultado esperado: ('', 0, False)
 
 
-# INTEGRACION DE LA PLANIFICACION DE LA MISION
+# RUTINA 9: PLANIFICAR MISION
 
 def planificar_mision(opcion_destino, tripulacion,
                       combustible_disponible, oxigeno_disponible,
@@ -605,3 +605,43 @@ def evaluar_regreso(tripulantes, dias_viaje,
 
 # Prueba 4: Un recurso limitante
 # print(evaluar_regreso(2, 5, 10, 8, 25, 10))
+
+# RUTINA 11: CLASIFICAR RIESGO
+
+def clasificar_riesgo(combustible_disponible, combustible_requerido,
+                     oxigeno_disponible, oxigeno_requerido,
+                     energia_disponible, energia_requerida,
+                     provisiones_disponibles, provisiones_requeridas):
+
+    margen_combustible = combustible_disponible - combustible_requerido
+    margen_oxigeno = oxigeno_disponible - oxigeno_requerido
+    margen_energia = energia_disponible - energia_requerida
+    margen_provisiones = provisiones_disponibles - provisiones_requeridas
+
+    if (margen_combustible < 0 or margen_oxigeno < 0
+        or margen_energia < 0 or margen_provisiones < 0):
+
+        riesgo = "Critico"
+
+    elif (margen_combustible < LIMITE_MARGEN_BAJO
+          or margen_oxigeno < LIMITE_MARGEN_BAJO
+          or margen_energia < LIMITE_MARGEN_BAJO
+          or margen_provisiones < LIMITE_MARGEN_BAJO):
+
+        riesgo = "Moderado"
+
+    else:
+        riesgo = "Bajo"
+
+    return riesgo
+
+# CASOS DE PRUEBA - RUTINA 11
+
+# Prueba 1: Riesgo critico
+print(clasificar_riesgo(50, 58, 30, 17, 40, 25, 20, 9))
+
+# Prueba 2: Riesgo moderado
+print(clasificar_riesgo(60, 58, 30, 17, 40, 25, 20, 9))
+
+# Prueba 3: Riesgo bajo
+print(clasificar_riesgo(100, 58, 30, 17, 40, 25, 20, 9))
