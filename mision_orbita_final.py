@@ -31,6 +31,15 @@ def calcular_recursos_requeridos(dias_viaje, tripulacion):
     provisiones_requeridas = dias_viaje * tripulacion + RESERVA_PROVISIONES
 
     return combustible_total, oxigeno_requerido, energia_requerida, provisiones_requeridas
+# CASOS DE PRUEBA - RUTINA 1
+
+# Prueba 1: Viaje de 3 dias con 2 tripulantes
+# print(calcular_recursos_requeridos(3, 2))
+# Resultado esperado: (58, 17, 25, 9)
+
+# Prueba 2: Viaje de 5 dias con 4 tripulantes
+# print(calcular_recursos_requeridos(5, 4))
+# Resultado esperado: (90, 45, 35, 23)
 
 
 # RUTINA 2: VERIFICAR EL COMBUSTIBLE
@@ -46,6 +55,20 @@ def verificar_combustible(combustible_disponible, combustible_total):
 
     return combustible_suficiente, combustible_adicional
 
+# CASOS DE PRUEBA - RUTINA 2
+
+# Prueba 1: Combustible suficiente
+# print(verificar_combustible(100, 58))
+# Resultado esperado: (True, 42)
+
+# Prueba 2: Margen de combustible bajo
+# print(verificar_combustible(60, 58))
+# Resultado esperado: (True, 2)
+
+# Prueba 3: Combustible insuficiente
+# print(verificar_combustible(50, 58))
+# Resultado esperado: (False, -8)
+
 # RUTINA 3: VERIFICAR RECURSOS PARA LA TRIPULACION
 
 def verificar_recursos_tripulacion(oxigeno_disponible, oxigeno_requerido, provisiones_disponibles, provisiones_requeridas):
@@ -56,6 +79,25 @@ def verificar_recursos_tripulacion(oxigeno_disponible, oxigeno_requerido, provis
         recursos_suficientes = False
 
     return recursos_suficientes
+
+# CASOS DE PRUEBA - RUTINA 3
+
+# Prueba 1: Oxigeno y provisiones suficientes
+# print(verificar_soporte_tripulacion(30, 17, 20, 9))
+# Resultado esperado: True
+
+# Prueba 2: Oxigeno insuficiente
+# print(verificar_soporte_tripulacion(10, 17, 20, 9))
+# Resultado esperado: False
+
+# Prueba 3: Provisiones insuficientes
+# print(verificar_soporte_tripulacion(30, 17, 5, 9))
+# Resultado esperado: False
+
+# Prueba 4: Recursos exactos
+# print(verificar_soporte_tripulacion(17, 17, 9, 9))
+# Resultado esperado: True
+
 # RUTINA 4: AUTORIZAR LANZAMIENTO
 
 def autorizar_lanzamiento(combustible_disponible, combustible_total,
@@ -79,6 +121,26 @@ def autorizar_lanzamiento(combustible_disponible, combustible_total,
     )
 
     return lanzamiento_autorizado
+
+# CASOS DE PRUEBA - RUTINA 4
+
+# Prueba 1: Recursos suficientes
+# print(autorizar_lanzamiento(100, 58, 30, 17, 40, 25, 20, 9))
+# Resultado esperado: True
+
+# Prueba 2: Combustible insuficiente
+# print(autorizar_lanzamiento(50, 58, 30, 17, 40, 25, 20, 9))
+# Resultado esperado: False
+
+# Prueba 3: Oxigeno insuficiente
+# print(autorizar_lanzamiento(100, 58, 10, 17, 40, 25, 20, 9))
+# Resultado esperado: False
+
+# Prueba 4: Recursos exactos
+# print(autorizar_lanzamiento(58, 58, 17, 17, 25, 25, 9, 9))
+# Resultado esperado: True
+
+
 
 # RUTINA 5: SELECCIONAR DESTINO
 
@@ -110,6 +172,24 @@ def seleccionar_destino(opcion_destino):
 
     return destino, dias_viaje, destino_valido
 
+# CASOS DE PRUEBA - RUTINA 5
+
+# Prueba 1: Seleccionar Luna
+# print(seleccionar_destino(1))
+# Resultado esperado: ('Luna', 3, True)
+
+# Prueba 2: Seleccionar Marte
+# print(seleccionar_destino(2))
+# Resultado esperado: ('Marte', 5, True)
+
+# Prueba 3: Seleccionar Europa
+# print(seleccionar_destino(3))
+# Resultado esperado: ('Europa', 7, True)
+
+# Prueba 4: Destino invalido
+# print(seleccionar_destino(4))
+# Resultado esperado: ('', 0, False)
+
 
 # INTEGRACION DE LA PLANIFICACION DE LA MISION
 
@@ -136,6 +216,32 @@ def planificar_mision(opcion_destino, tripulacion,
         print("Opción de destino no válida. La misión no puede planificarse.")
 
     return destino, dias_viaje, lanzamiento_autorizado
+
+# CASO DE PRUEBA - INTEGRACION
+
+# Integracion de las rutinas 1, 4 y 5
+# print(planificar_mision(2, 3, 100, 40, 40, 20))
+# Resultado esperado: ('Marte', 5, True)
+
+# CASOS DE PRUEBA - RUTINA 5
+
+# Prueba 1: Seleccionar Luna
+# print(seleccionar_destino(1))
+# Resultado esperado: ('Luna', 3, True)
+
+# Prueba 2: Seleccionar Marte
+# print(seleccionar_destino(2))
+# Resultado esperado: ('Marte', 5, True)
+
+# Prueba 3: Seleccionar Europa
+# print(seleccionar_destino(3))
+# Resultado esperado: ('Europa', 7, True)
+
+# Prueba 4: Destino invalido
+# print(seleccionar_destino(4))
+# Resultado esperado: ('', 0, False)
+
+
 
 # RUTINA 6: SIMULAR VIAJE ESPACIAL
 
@@ -209,6 +315,22 @@ def simular_viaje(dias_viaje, tripulantes,
             print("- Provisiones insuficientes.")
 
     return viaje_completado, dias_transcurridos, combustible, oxigeno, energia, provisiones
+
+# CASOS DE PRUEBA - RUTINA 6
+
+# Prueba 1: Viaje con recursos suficientes
+# print(simular_viaje(2, 3, 20, 12, 10, 6))
+# Resultado esperado: (True, 2, 4, 0, 0, 0)
+
+# Prueba 2: Viaje con recursos exactos
+# print(simular_viaje(2, 3, 16, 12, 10, 6))
+# Resultado esperado: (True, 2, 0, 0, 0, 0)
+
+# Prueba 3: Viaje interrumpido por falta de oxigeno
+# print(simular_viaje(5, 3, 100, 18, 50, 30))
+# Resultado esperado: (False, 3, 76, 0, 35, 21)
+
+
 
 # RUTINA 7: EXPLORACION CIENTIFICA
 
