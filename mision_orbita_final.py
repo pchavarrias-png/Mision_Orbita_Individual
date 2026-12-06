@@ -812,4 +812,137 @@ mision_prueba = {
 
 mostrar_estado_mision(mision_prueba)
 
+# RUTINA 16: ORDENAR PUNTUACIONES
+
+def ordenar_puntuaciones(puntuaciones, opcion):
+
+    lista_ordenada = puntuaciones.copy()
+
+    i = 0
+
+    while i < len(lista_ordenada) - 1:
+
+        j = 0
+
+        while j < len(lista_ordenada) - 1 - i:
+
+            if opcion == 1:
+
+                if lista_ordenada[j] > lista_ordenada[j + 1]:
+
+                    auxiliar = lista_ordenada[j]
+                    lista_ordenada[j] = lista_ordenada[j + 1]
+                    lista_ordenada[j + 1] = auxiliar
+
+            elif opcion == 2:
+
+                if lista_ordenada[j] < lista_ordenada[j + 1]:
+
+                    auxiliar = lista_ordenada[j]
+                    lista_ordenada[j] = lista_ordenada[j + 1]
+                    lista_ordenada[j + 1] = auxiliar
+
+            j += 1
+
+        i += 1
+
+    return lista_ordenada
+
+# CASOS DE PRUEBA - RUTINA 16
+
+# Prueba 1: Orden ascendente
+print(ordenar_puntuaciones([10, 20, 8], 1))
+
+# Prueba 2: Orden descendente
+print(ordenar_puntuaciones([10, 20, 8], 2))
+
+# Prueba 3: Puntuaciones repetidas
+print(ordenar_puntuaciones([20, 8, 20, 10], 1))
+
+# Prueba 4: Lista vacia
+print(ordenar_puntuaciones([], 1))
+
+# CASOS DE PRUEBA - RUTINA 16
+
+# Prueba 1: Orden ascendente
+# print(ordenar_puntuaciones([10, 20, 8], 1))
+
+# Prueba 2: Orden descendente
+# print(ordenar_puntuaciones([10, 20, 8], 2))
+
+# Prueba 3: Puntuaciones repetidas
+# print(ordenar_puntuaciones([20, 8, 20, 10], 1))
+
+# Prueba 4: Lista vacia
+# print(ordenar_puntuaciones([], 1))
+
+# RUTINA 17: MOSTRAR RESULTADOS CIENTIFICOS
+
+def mostrar_resultados_cientificos(puntuaciones):
+
+    if len(puntuaciones) == 0:
+
+        print("No hay resultados cientificos registrados")
+
+    else:
+
+        cantidad = len(puntuaciones)
+        total = 0
+        mayor = puntuaciones[0]
+        menor = puntuaciones[0]
+        contador = 0
+
+        while contador < cantidad:
+
+            total += puntuaciones[contador]
+
+            if puntuaciones[contador] > mayor:
+                mayor = puntuaciones[contador]
+
+            if puntuaciones[contador] < menor:
+                menor = puntuaciones[contador]
+
+            contador += 1
+
+        promedio = total / cantidad
+
+        print("--- RESULTADOS CIENTIFICOS ---")
+        print("Cantidad de actividades:", cantidad)
+        print("Total de puntos:", total)
+        print("Promedio:", promedio)
+        print("Mayor puntuacion:", mayor)
+        print("Menor puntuacion:", menor)
+
+        print("Orden ascendente:", ordenar_puntuaciones(puntuaciones, 1))
+        print("Orden descendente:", ordenar_puntuaciones(puntuaciones, 2))
+
+        # CASOS DE PRUEBA - RUTINA 17
+
+# Prueba 1: Varias puntuaciones
+mostrar_resultados_cientificos([10, 20, 8])
+
+# Prueba 2: Una sola puntuacion
+mostrar_resultados_cientificos([20])
+
+# Prueba 3: Puntuaciones repetidas
+mostrar_resultados_cientificos([10, 10, 10])
+
+# Prueba 4: Lista vacia
+mostrar_resultados_cientificos([])
+
+# CASOS DE PRUEBA - RUTINA 17
+
+# Prueba 1: Varias puntuaciones
+# mostrar_resultados_cientificos([10, 20, 8])
+
+# Prueba 2: Una sola puntuacion
+# mostrar_resultados_cientificos([20])
+
+# Prueba 3: Puntuaciones repetidas
+# mostrar_resultados_cientificos([10, 10, 10])
+
+# Prueba 4: Lista vacia
+# mostrar_resultados_cientificos([])
+
+
 
