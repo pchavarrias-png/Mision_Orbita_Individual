@@ -56,4 +56,36 @@ def verificar_recursos_tripulacion(oxigeno_disponible, oxigeno_requerido, provis
         recursos_suficientes = False
 
     return recursos_suficientes
+# RUTINA 4: AUTORIZAR LANZAMIENTO
 
+def autorizar_lanzamiento(combustible_disponible, combustible_total,
+                          oxigeno_disponible, oxigeno_requerido,
+                          energia_disponible, energia_requerida,
+                          provisiones_disponibles, provisiones_requeridas):
+
+    combustible_suficiente = combustible_disponible >= combustible_total
+
+    oxigeno_suficiente = oxigeno_disponible >= oxigeno_requerido
+
+    energia_suficiente = energia_disponible >= energia_requerida
+
+    provisiones_suficientes = provisiones_disponibles >= provisiones_requeridas
+
+    lanzamiento_autorizado = (
+        combustible_suficiente
+        and oxigeno_suficiente
+        and energia_suficiente
+        and provisiones_suficientes
+    )
+
+    return lanzamiento_autorizado
+
+# PRUEBAS TEMPORALES DE LA RUTINA 4
+
+print(autorizar_lanzamiento(100, 58, 30, 17, 40, 25, 20, 9))
+
+print(autorizar_lanzamiento(50, 58, 30, 17, 40, 25, 20, 9))
+
+print(autorizar_lanzamiento(100, 58, 10, 17, 40, 25, 20, 9))
+
+print(autorizar_lanzamiento(58, 58, 17, 17, 25, 25, 9, 9))
