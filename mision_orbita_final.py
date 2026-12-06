@@ -314,3 +314,132 @@ def explorar_destino(energia_disponible, provisiones_disponibles):
 # Seleccionar opcion 2
 # print(explorar_destino(30, 1))
 
+# RUTINA 8: EVALUACION DEL REGRESO Y SUPERVIVENCIA
+
+def evaluar_regreso(tripulantes, dias_viaje,
+                    combustible, oxigeno,
+                    energia, provisiones):
+
+    # Calcular recursos necesarios
+    combustible_regreso = dias_viaje * COMBUSTIBLE_POR_DIA
+    consumo_oxigeno = tripulantes * OXIGENO_POR_TRIPULANTE
+    consumo_provisiones = tripulantes
+
+    # Inicializar variables de control
+    dias_transcurridos = 0
+    regreso_activo = True
+    regreso_completado = False
+    supervivencia = 0
+
+    print("--- EVALUACION DEL REGRESO ---")
+
+    # Verificar combustible
+    if combustible >= combustible_regreso:
+
+        print("La nave tiene combustible suficiente para regresar.")
+
+        # Ciclo de regreso
+        while dias_transcurridos < dias_viaje and regreso_activo:
+
+            if (combustible >= COMBUSTIBLE_POR_DIA and
+                    oxigeno >= consumo_oxigeno and
+                    energia >= ENERGIA_POR_DIA and
+                    provisiones >= consumo_provisiones):
+
+                # Descontar recursos
+                combustible -= COMBUSTIBLE_POR_DIA
+                oxigeno -= consumo_oxigeno
+                energia -= ENERGIA_POR_DIA
+                provisiones -= consumo_provisiones
+
+                # Actualizar contador
+                dias_transcurridos += 1
+
+                print("Dia completado:", dias_transcurridos)
+                print("Combustible restante:", combustible)
+                print("Oxigeno restante:", oxigeno)
+                print("Energia restante:", energia)
+                print("Provisiones restantes:", provisiones)
+
+            else:
+                regreso_activo = False
+
+                print("El regreso se interrumpio en el dia",
+                      dias_transcurridos + 1)
+
+                print("Recursos insuficientes:")
+
+                if combustible < COMBUSTIBLE_POR_DIA:
+                    print("- Combustible insuficiente")
+
+                if oxigeno < consumo_oxigeno:
+                    print("- Oxigeno insuficiente")
+
+                if energia < ENERGIA_POR_DIA:
+                    print("- Energia insuficiente")
+
+                if provisiones < consumo_provisiones:
+                    print("- Provisiones insuficientes")
+
+        # Resultado del regreso
+        if dias_transcurridos == dias_viaje:
+            regreso_completado = True
+            print("La tripulacion regreso exitosamente a la Tierra.")
+
+        else:
+            print("La tripulacion no completo el regreso.")
+
+    # Tripulacion varada
+    else:
+
+        print("La tripulacion quedo varada en el destino.")
+
+        # Calcular dias de supervivencia
+        dias_oxigeno = oxigeno // consumo_oxigeno
+        dias_energia = energia // ENERGIA_POR_DIA
+        dias_provisiones = provisiones // tripulantes
+
+        print("Dias por oxigeno:", dias_oxigeno)
+        print("Dias por energia:", dias_energia)
+        print("Dias por provisiones:", dias_provisiones)
+
+        # Determinar el menor valor
+        if dias_oxigeno <= dias_energia and dias_oxigeno <= dias_provisiones:
+            supervivencia = dias_oxigeno
+
+        elif dias_energia <= dias_oxigeno and dias_energia <= dias_provisiones:
+            supervivencia = dias_energia
+
+        else:
+            supervivencia = dias_provisiones
+
+        print("Supervivencia estimada:", supervivencia, "dias")
+
+        # Identificar recursos limitantes
+        print("Recurso(s) limitante(s):")
+
+        if dias_oxigeno == supervivencia:
+            print("- Oxigeno")
+
+        if dias_energia == supervivencia:
+            print("- Energia")
+
+        if dias_provisiones == supervivencia:
+            print("- Provisiones")
+
+    return regreso_completado, dias_transcurridos, supervivencia, combustible, oxigeno, energia, provisiones
+
+
+# CASOS DE PRUEBA - RUTINA 8
+
+# Prueba 1: Regreso exitoso
+# print(evaluar_regreso(2, 3, 30, 20, 20, 10))
+
+# Prueba 2: Empate entre recursos limitantes
+# print(evaluar_regreso(2, 5, 10, 12, 15, 6))
+
+# Prueba 3: Regreso interrumpido por falta de oxigeno
+# print(evaluar_regreso(2, 3, 30, 8, 20, 10))
+
+# Prueba 4: Un recurso limitante
+# print(evaluar_regreso(2, 5, 10, 8, 25, 10))
