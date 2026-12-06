@@ -80,12 +80,61 @@ def autorizar_lanzamiento(combustible_disponible, combustible_total,
 
     return lanzamiento_autorizado
 
-# PRUEBAS TEMPORALES DE LA RUTINA 4
+# RUTINA 5: SELECCIONAR DESTINO
 
-print(autorizar_lanzamiento(100, 58, 30, 17, 40, 25, 20, 9))
+def seleccionar_destino(opcion_destino):
 
-print(autorizar_lanzamiento(50, 58, 30, 17, 40, 25, 20, 9))
+    destino = ""
+    dias_viaje = 0
+    destino_valido = False
 
-print(autorizar_lanzamiento(100, 58, 10, 17, 40, 25, 20, 9))
+    match opcion_destino:
 
-print(autorizar_lanzamiento(58, 58, 17, 17, 25, 25, 9, 9))
+        case 1:
+            destino = "Luna"
+            dias_viaje = 3
+            destino_valido = True
+
+        case 2:
+            destino = "Marte"
+            dias_viaje = 5
+            destino_valido = True
+
+        case 3:
+            destino = "Europa"
+            dias_viaje = 7
+            destino_valido = True
+
+        case _:
+            destino_valido = False
+
+    return destino, dias_viaje, destino_valido
+
+
+# INTEGRACION DE LA PLANIFICACION DE LA MISION
+
+def planificar_mision(opcion_destino, tripulacion,
+                      combustible_disponible, oxigeno_disponible,
+                      energia_disponible, provisiones_disponibles):
+
+    destino, dias_viaje, destino_valido = seleccionar_destino(opcion_destino)
+
+    lanzamiento_autorizado = False
+
+    if destino_valido:
+
+        combustible_total, oxigeno_requerido, energia_requerida, provisiones_requeridas = calcular_recursos_requeridos(dias_viaje, tripulacion)
+
+        lanzamiento_autorizado = autorizar_lanzamiento(
+            combustible_disponible, combustible_total,
+            oxigeno_disponible, oxigeno_requerido,
+            energia_disponible, energia_requerida,
+            provisiones_disponibles, provisiones_requeridas
+        )
+
+    else:
+        print("Opción de destino no válida. La misión no puede planificarse.")
+
+    return destino, dias_viaje, lanzamiento_autorizado
+
+
