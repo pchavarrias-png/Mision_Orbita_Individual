@@ -994,6 +994,134 @@ mostrar_bitacora([])
 # Prueba 3: Bitacora vacia
 # mostrar_bitacora([])
 
+# RUTINA 19: MOSTRAR RESUMEN FINAL
+
+def mostrar_resumen_final(mision):
+
+    if len(mision) == 0:
+
+        print("Todavia no se ha preparado una mision")
+
+    elif mision["regreso_evaluado"] == False and mision["llegada"] == True:
+
+        print("Primero debe evaluar el regreso")
+
+    else:
+
+        if mision["llegada"] == True:
+
+            if mision["actividades"] > 0:
+
+                if mision["regreso_posible"] == True:
+                    resultado = "Mision exitosa"
+
+                else:
+                    resultado = "Exito parcial"
+
+            elif mision["regreso_posible"] == True:
+
+                resultado = "Mision sin exploracion"
+
+            else:
+
+                resultado = "Mision varada sin exploracion"
+
+        else:
+
+            if mision["estado"] == "Fallida":
+                resultado = "Mision fallida"
+            else:
+                resultado = "Mision pendiente"
+
+        print("--- RESUMEN FINAL DE LA MISION ---")
+
+        print("Nombre:", mision["nombre"])
+        print("Destino:", mision["destino"])
+        print("Tripulantes:", mision["tripulantes"])
+
+        print("Dias planificados de ida:", mision["dias_viaje"])
+        print("Dias transcurridos:", mision["dias_transcurridos"])
+
+        print("--- RECURSOS RESTANTES ---")
+
+        print("Combustible:", mision["combustible"])
+        print("Oxigeno:", mision["oxigeno"])
+        print("Energia:", mision["energia"])
+        print("Provisiones:", mision["provisiones"])
+
+        print("--- RESULTADOS CIENTIFICOS ---")
+
+        print("Actividades realizadas:", mision["actividades"])
+        print("Muestras recolectadas:", mision["muestras"])
+        print("Puntos cientificos:", mision["puntos_cientificos"])
+
+        if mision["regreso_evaluado"] == True:
+
+            print("Regreso posible:", mision["regreso_posible"])
+
+            margen_regreso = mision["combustible"] - mision["combustible_regreso"]
+
+            print("Margen de combustible para regresar:", margen_regreso)
+
+            if mision["regreso_posible"] == False:
+
+                print("Dias de supervivencia:", mision["supervivencia"])
+
+        print("Resultado final:", resultado)
+
+
+        # CASOS DE PRUEBA - RUTINA 19
+
+mision_prueba = {
+    "nombre": "Mision Orbita",
+    "destino": "Marte",
+    "tripulantes": 3,
+    "estado": "Explorada",
+    "dias_viaje": 5,
+    "dias_transcurridos": 5,
+    "combustible": 60,
+    "oxigeno": 10,
+    "energia": 15,
+    "provisiones": 5,
+    "actividades": 3,
+    "muestras": 1,
+    "puntos_cientificos": 38,
+    "llegada": True,
+    "regreso_evaluado": True,
+    "regreso_posible": True,
+    "combustible_regreso": 40,
+    "supervivencia": 0
+}
+
+# Prueba 1: Mision exitosa
+mostrar_resumen_final(mision_prueba)
+
+# Prueba 2: Exito parcial
+mision_prueba["combustible"] = 20
+mision_prueba["regreso_posible"] = False
+mision_prueba["supervivencia"] = 1
+
+mostrar_resumen_final(mision_prueba)
+
+# Prueba 3: Mision sin exploracion
+mision_prueba["combustible"] = 60
+mision_prueba["regreso_posible"] = True
+mision_prueba["actividades"] = 0
+mision_prueba["muestras"] = 0
+mision_prueba["puntos_cientificos"] = 0
+
+mostrar_resumen_final(mision_prueba)
+
+# Prueba 4: Mision fallida
+mision_prueba["llegada"] = False
+mision_prueba["estado"] = "Fallida"
+mision_prueba["regreso_evaluado"] = False
+
+mostrar_resumen_final(mision_prueba)
+
+# Prueba 5: Mision no preparada
+mostrar_resumen_final({})
+
 
 
 
