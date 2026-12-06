@@ -210,10 +210,90 @@ def simular_viaje(dias_viaje, tripulantes,
 
     return viaje_completado, dias_transcurridos, combustible, oxigeno, energia, provisiones
 
-# PRUEBAS TEMPORALES DE LA RUTINA 6
+# RUTINA 7: EXPLORACION CIENTIFICA
 
-print(simular_viaje(2, 3, 20, 12, 10, 6))
+def explorar_destino(energia_disponible, provisiones_disponibles):
 
-print(simular_viaje(2, 3, 16, 12, 10, 6))
+    # Inicializacion de variables
+    puntos_cientificos = 0
+    actividades_realizadas = 0
+    muestras_recolectadas = 0
 
-print(simular_viaje(5, 3, 100, 18, 50, 30))
+    exploracion_activa = True
+
+    # Ciclo principal
+    while exploracion_activa:
+
+        print("MENU DE EXPLORACION CIENTIFICA")
+        print("1. Analizar terreno")
+        print("2. Recolectar muestra")
+        print("3. Realizar observacion")
+        print("4. Finalizar exploracion")
+
+        opcion = int(input("Seleccione una opcion: "))
+
+        # Condicional multiple
+        match opcion:
+
+            case 1:
+                nombre_actividad = "Analizar terreno"
+                energia_actividad = 8
+                provisiones_actividad = 0
+                puntos_actividad = 10
+
+            case 2:
+                nombre_actividad = "Recolectar muestra"
+                energia_actividad = 12
+                provisiones_actividad = 2
+                puntos_actividad = 20
+
+            case 3:
+                nombre_actividad = "Realizar observacion"
+                energia_actividad = 5
+                provisiones_actividad = 0
+                puntos_actividad = 8
+
+            case 4:
+                exploracion_activa = False
+
+            case _:
+                print("Opcion no valida.")
+
+        # Validacion de recursos
+        if opcion == 1 or opcion == 2 or opcion == 3:
+
+            if (energia_disponible >= energia_actividad and
+                    provisiones_disponibles >= provisiones_actividad):
+
+                # Descontar recursos
+                energia_disponible -= energia_actividad
+                provisiones_disponibles -= provisiones_actividad
+
+                # Actualizar contadores y acumulador
+                actividades_realizadas += 1
+                puntos_cientificos += puntos_actividad
+
+                if opcion == 2:
+                    muestras_recolectadas += 1
+
+                print("Actividad realizada:", nombre_actividad)
+                print("Puntos obtenidos:", puntos_actividad)
+
+            else:
+                print("Recursos insuficientes para realizar la actividad.")
+                print("La exploracion finaliza.")
+                exploracion_activa = False
+
+    # Resumen final
+    print("RESUMEN DE LA EXPLORACION")
+    print("Actividades realizadas:", actividades_realizadas)
+    print("Muestras recolectadas:", muestras_recolectadas)
+    print("Puntos cientificos:", puntos_cientificos)
+    print("Energia restante:", energia_disponible)
+    print("Provisiones restantes:", provisiones_disponibles)
+
+    return actividades_realizadas, muestras_recolectadas, puntos_cientificos, energia_disponible, provisiones_disponibles
+
+# PRUEBA TEMPORAL DE LA RUTINA 7
+
+print(explorar_destino(30, 1))
