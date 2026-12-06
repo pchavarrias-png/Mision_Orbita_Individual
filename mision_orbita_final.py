@@ -689,3 +689,28 @@ print(calcular_supervivencia(2, 20, 25, 6))
 
 # Prueba 4: Empate entre los tres recursos
 print(calcular_supervivencia(2, 12, 15, 6))
+
+# RUTINA 13: CONSULTAR DESTINOS
+
+def consultar_destinos():
+
+    print("--- DESTINOS DISPONIBLES ---")
+
+    contador = 0
+
+    while contador < len(DESTINOS):
+
+        destino = DESTINOS[contador]
+
+        print("Destino:", destino)
+        print("Dias de ida:", DATOS_DESTINOS[destino]["dias_ida"])
+        print("Dias de regreso:", DATOS_DESTINOS[destino]["dias_regreso"])
+        print("Valor cientifico:", DATOS_DESTINOS[destino]["valor_cientifico"])
+        print("----------------------------")
+
+        contador += 1
+
+        # CASO DE PRUEBA - RUTINA 13
+
+consultar_destinos()
+
