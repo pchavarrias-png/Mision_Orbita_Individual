@@ -46,3 +46,14 @@ def verificar_combustible(combustible_disponible, combustible_total):
 
     return combustible_suficiente, combustible_adicional
 
+# RUTINA 3: VERIFICAR RECURSOS PARA LA TRIPULACION
+
+def verificar_recursos_tripulacion(oxigeno_disponible, oxigeno_requerido, provisiones_disponibles, provisiones_requeridas):
+
+    if oxigeno_disponible >= oxigeno_requerido and provisiones_disponibles >= provisiones_requeridas:
+        recursos_suficientes = True
+    else:
+        recursos_suficientes = False
+
+    return recursos_suficientes
+
