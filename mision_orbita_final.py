@@ -645,3 +645,47 @@ print(clasificar_riesgo(60, 58, 30, 17, 40, 25, 20, 9))
 
 # Prueba 3: Riesgo bajo
 print(clasificar_riesgo(100, 58, 30, 17, 40, 25, 20, 9))
+
+# RUTINA 12: CALCULAR SUPERVIVENCIA
+
+def calcular_supervivencia(tripulantes, oxigeno, energia, provisiones):
+
+    dias_oxigeno = oxigeno // (tripulantes * OXIGENO_POR_TRIPULANTE)
+    dias_energia = energia // ENERGIA_POR_DIA
+    dias_provisiones = provisiones // tripulantes
+
+    if dias_oxigeno <= dias_energia and dias_oxigeno <= dias_provisiones:
+        supervivencia = dias_oxigeno
+
+    elif dias_energia <= dias_oxigeno and dias_energia <= dias_provisiones:
+        supervivencia = dias_energia
+
+    else:
+        supervivencia = dias_provisiones
+
+    print("Dias de supervivencia:", supervivencia)
+
+    if dias_oxigeno == supervivencia:
+        print("Recurso limitante: Oxigeno")
+
+    if dias_energia == supervivencia:
+        print("Recurso limitante: Energia")
+
+    if dias_provisiones == supervivencia:
+        print("Recurso limitante: Provisiones")
+
+    return supervivencia
+
+# CASOS DE PRUEBA - RUTINA 12
+
+# Prueba 1: Oxigeno como recurso limitante
+print(calcular_supervivencia(2, 8, 25, 8))
+
+# Prueba 2: Energia como recurso limitante
+print(calcular_supervivencia(2, 20, 10, 10))
+
+# Prueba 3: Provisiones como recurso limitante
+print(calcular_supervivencia(2, 20, 25, 6))
+
+# Prueba 4: Empate entre los tres recursos
+print(calcular_supervivencia(2, 12, 15, 6))
