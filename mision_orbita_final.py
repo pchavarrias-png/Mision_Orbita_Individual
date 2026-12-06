@@ -714,3 +714,46 @@ def consultar_destinos():
 
 consultar_destinos()
 
+# RUTINA 14: BUSCAR DESTINO
+
+def buscar_destino(nombre_buscado):
+
+    contador = 0
+    encontrado = False
+
+    while contador < len(DESTINOS) and encontrado == False:
+
+        destino = DESTINOS[contador]
+
+        if destino == nombre_buscado:
+
+            encontrado = True
+
+            print("Destino encontrado:", destino)
+            print("Dias de ida:", DATOS_DESTINOS[destino]["dias_ida"])
+            print("Dias de regreso:", DATOS_DESTINOS[destino]["dias_regreso"])
+            print("Valor cientifico:", DATOS_DESTINOS[destino]["valor_cientifico"])
+
+        else:
+            contador += 1
+
+    if encontrado == False:
+        print("Destino no encontrado")
+
+    return encontrado
+
+# CASOS DE PRUEBA - RUTINA 14
+
+# Prueba 1: Primer destino
+print(buscar_destino("Luna"))
+
+# Prueba 2: Destino intermedio
+print(buscar_destino("Marte"))
+
+# Prueba 3: Ultimo destino
+print(buscar_destino("Europa"))
+
+# Prueba 4: Destino inexistente
+print(buscar_destino("Jupiter"))
+
+
