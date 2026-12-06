@@ -14,6 +14,46 @@ RESERVA_PROVISIONES = 3
 
 LIMITE_MARGEN_BAJO = 10
 
+# TUPLA DE DESTINOS DISPONIBLES
+
+DESTINOS = ("Luna", "Marte", "Europa")
+# DICCIONARIO DE INFORMACION DE LOS DESTINOS
+
+DATOS_DESTINOS = {
+    "Luna": {
+        "dias_ida": 3,
+        "dias_regreso": 3,
+        "valor_cientifico": 30
+    },
+    "Marte": {
+        "dias_ida": 5,
+        "dias_regreso": 5,
+        "valor_cientifico": 60
+    },
+    "Europa": {
+        "dias_ida": 7,
+        "dias_regreso": 7,
+        "valor_cientifico": 90
+    }
+}
+
+# RUTINA: CALCULAR COMBUSTIBLE
+
+def calcular_combustible(dias_ida, dias_regreso):
+    combustible_ida = dias_ida * COMBUSTIBLE_POR_DIA
+    combustible_regreso = dias_regreso * COMBUSTIBLE_POR_DIA
+    reserva = RESERVA_COMBUSTIBLE
+
+    combustible_total = combustible_ida + combustible_regreso + reserva
+
+    return combustible_ida, combustible_regreso, reserva, combustible_total
+
+# CASOS DE PRUEBA - CALCULAR COMBUSTIBLE
+
+print(calcular_combustible(3, 3))
+print(calcular_combustible(5, 5))
+print(calcular_combustible(7, 7))
+
 # RUTINA 1: CALCULAR RECURSOS REQUERIDOS
 
 def calcular_recursos_requeridos(dias_viaje, tripulacion):
