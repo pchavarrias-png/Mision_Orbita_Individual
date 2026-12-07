@@ -374,7 +374,7 @@ def simular_viaje(dias_viaje, tripulantes,
 
 # RUTINA 7: EXPLORACION CIENTIFICA
 
-def explorar_destino(energia_disponible, provisiones_disponibles):
+def explorar_destino(energia_disponible, provisiones_disponibles, puntuaciones):
 
     # Inicializacion de variables
     puntos_cientificos = 0
@@ -434,6 +434,7 @@ def explorar_destino(energia_disponible, provisiones_disponibles):
                 # Actualizar contadores y acumulador
                 actividades_realizadas += 1
                 puntos_cientificos += puntos_actividad
+                puntuaciones.append(puntos_actividad)
 
                 if opcion == 2:
                     muestras_recolectadas += 1
@@ -1143,6 +1144,7 @@ def main():
         print("7. Consultar bitacora")
         print("8. Mostrar resultados")
         print("9. Salir")
+        print("10. Buscar destino")
         print("==================================")
         opcion = input("Seleccione una opcion: ")
 
@@ -1195,19 +1197,146 @@ def main():
                     print("Destino o cantidad de tripulantes invalida")
             case "2":
                 mostrar_estado_mision(mision)
-            case "3":
-                print("Evaluar lanzamiento")
+            case "3":        
+                if len(mision) == 0:
+                    print("Primero debe preparar una mision")
+
+                elif mision["estado"] != "Preparada":
+                    print("La mision ya fue evaluada o iniciada")
+
+                else:
+
+                    combustible_total, oxigeno_requerido, energia_requerida, provisiones_requeridas = calcular_recursos_requeridos(
+                        mision["dias_viaje"],
+                        mision["tripulantes"]
+                    )
+
+                    riesgo = clasificar_riesgo(
+                        mision["combustible"], combustible_total,
+                        mision["oxigeno"], oxigeno_requerido,
+                        mision["energia"], energia_requerida,
+                        mision["provisiones"], provisiones_requeridas
+                    )
+
+                    autorizado = autorizar_lanzamiento(
+                        mision["combustible"], combustible_total,
+                        mision["oxigeno"], oxigeno_requerido,
+                        mision["energia"], energia_requerida,
+                        mision["provisiones"], provisiones_requeridas
+                    )
+
+                    mision["lanzamiento_autorizado"] = autorizado
+
+                    print("--- EVALUACION DEL LANZAMIENTO ---")
+                    print("Combustible requerido:", combustible_total)
+                    print("Oxigeno requerido:", oxigeno_requerido)
+                    print("Energia requerida:", energia_requerida)
+                    print("Provisiones requeridas:", provisiones_requeridas)
+                    print("Nivel de riesgo:", riesgo)
+
+                    if autorizado:
+                        mision["estado"] = "Autorizada"
+                        bitacora.append("Lanzamiento autorizado")
+                        print("Lanzamiento autorizado")
+
+                    else:
+                        bitacora.append("Lanzamiento rechazado")
+                        print("Lanzamiento no autorizado")
             case "4":
-                print("Iniciar viaje espacial")
+             if len(mision) == 0:
+                    print("Primero debe preparar una mision")
+             elif mision["lanzamiento_autorizado"] == False:
+                    print("El lanzamiento no ha sido autorizado")
+
+             elif mision["estado"] != "Autorizada":
+                    print("El viaje ya fue realizado")
+
+             else:
+
+                    llegada, dias_transcurridos, combustible, oxigeno, energia, provisiones = simular_viaje(
+                        mision["dias_viaje"],
+                        mision["tripulantes"],
+                        mision["combustible"],
+                        mision["oxigeno"],
+                        mision["energia"],
+                        mision["provisiones"]
+                    )
+
+                    mision["llegada"] = llegada
+                    mision["dias_transcurridos"] = dias_transcurridos
+                    mision["combustible"] = combustible
+                    mision["oxigeno"] = oxigeno
+                    mision["energia"] = energia
+                    mision["provisiones"] = provisiones
+
+                    if llegada:
+                        mision["estado"] = "Llegada"
+                        bitacora.append("Llegada al destino")
+
+                    else:
+                        mision["estado"] = "Fallida"
+                        bitacora.append("Viaje interrumpido")
             case "5":
-                print("Explorar destino")
+                            
+                if len(mision) == 0:
+                    print("Primero debe preparar una mision")
+
+                elif mision["llegada"] == False:
+                    print("Primero debe llegar al destino")
+
+                elif mision["regreso_evaluado"] == True:
+                    print("El regreso ya fue evaluado")
+
+                else:
+                    actividades, muestras, puntos, energia, provisiones = explorar_destino(
+                        mision["energia"],
+                        mision["provisiones"],
+                        puntuaciones
+                    )
+
+                    mision["actividades"] += actividades
+                    mision["muestras"] += muestras
+                    mision["puntos_cientificos"] += puntos
+                    mision["energia"] = energia
+                    mision["provisiones"] = provisiones
+                    mision["estado"] = "Explorada"
+
+                    bitacora.append("Exploracion realizada")
             case "6":
-                print("Evaluar regreso")
+                if len(mision) == 0:
+                    print("Primero debe preparar una mision")
+
+                elif mision["llegada"] == False:
+                    print("Primero debe llegar al destino")
+
+                else:
+                    if mision["combustible"] >= mision["combustible_regreso"]:
+                        mision["regreso_posible"] = True
+                        print("Regreso posible")
+                        bitacora.append("Regreso posible")
+
+                    else:
+                        mision["regreso_posible"] = False
+                        print("Tripulacion varada")
+
+                        mision["supervivencia"] = calcular_supervivencia(
+                            mision["tripulantes"],
+                            mision["oxigeno"],
+                            mision["energia"],
+                            mision["provisiones"]
+                        )
+
+                        bitacora.append("Tripulacion varada")
+
+                    mision["regreso_evaluado"] = True
+                
             case "7":
                 mostrar_bitacora(bitacora)
             case "8":
                 mostrar_resultados_cientificos(puntuaciones)
                 mostrar_resumen_final(mision)
+            case "10":
+                buscar_destino(input("Nombre del destino: "))    
             case "9":
                 continuar = False
                 print("Fin del simulador Mision Orbita")
